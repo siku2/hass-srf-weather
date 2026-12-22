@@ -1,0 +1,46 @@
+{
+    "config": {
+        "error": {
+            "geolocation_exists": "Dieser Standort ist bereits vorhanden.",
+            "home_not_found": "Für dein Zuhause wurde kein Standort gefunden. Suche manuell nach dem Standort.",
+            "invalid_credentials": "Ungültige Zugangsdaten",
+            "no_geolocation_found": "Kein Standort gefunden"
+        },
+        "step": {
+            "credentials": {
+                "data": {
+                    "consumer_key": "Consumer Key",
+                    "consumer_secret": "Consumer Secret"
+                },
+                "description": "Gib die Zugangsdaten deiner App von https://developer.srgssr.ch/user/me/apps ein.",
+                "title": "API einrichten"
+            },
+            "search_menu": {
+                "menu_options": {
+                    "search_ha_home": "In Home Assistant hinterlegten Wohnort verwenden",
+                    "search_zip": "Postleitzahl"
+                },
+                "description": "Wie möchtest du nach dem Standort suchen?",
+                "title": "Standortsuche"
+            },
+            "search_ha_home": {
+                "title": "Standortsuche"
+            },
+            "search_zip": {
+                "data": {
+                    "zip": "Postleitzahl"
+                },
+                "description": "Gib die Postleitzahl für die Suche ein.",
+                "title": "Standortsuche"
+            },
+            "choose_geolocation": {
+                "data": {
+                    "geolocation_id": "Standort"
+                },
+                "description": "Wähle deinen Standort aus den verfügbaren Wetterstationen aus.",
+                "title": "Standort auswählen"
+            }
+        },
+        "title": "SRF Weather"
+    }
+}
