@@ -32,6 +32,11 @@ Open the app you just created and find the "Consumer Key" and "Consumer Secret" 
 > The basic "freemium" tier only allows you to use a single location.
 > If you add multiple locations in HA, the integration will break.
 
+## Daily forecast
+
+The daily forecast includes the current Swiss calendar day when SRF provides
+its forecast, followed by upcoming days.
+
 ## Contributions are welcome
 
 If you want to contribute to this please read the [Contribution guidelines](CONTRIBUTING.md)
