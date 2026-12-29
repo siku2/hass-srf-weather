@@ -3,6 +3,7 @@ import logging
 from collections.abc import Iterable, Iterator
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, TypedDict
+from zoneinfo import ZoneInfo
 
 from homeassistant.components.weather import (
     ATTR_CONDITION_CLEAR_NIGHT,
@@ -41,6 +42,7 @@ from .coordinator import Coordinator, get_coordinator
 from .helpers import get_geolocation_description
 
 _LOGGER = logging.getLogger(__name__)
+_FORECAST_TIME_ZONE = ZoneInfo("Europe/Zurich")
 
 SCAN_INTERVAL = timedelta(minutes=15)
 
@@ -274,7 +276,12 @@ class SrfForecastData(ExtraStoredData):
         return self._iter_forecasts(self.hourly, ts)
 
     def iter_daily(self, ts: datetime) -> Iterator[ForecastSrf]:
-        return self._iter_forecasts(self.daily, ts)
+        # Daily forecast timestamps identify a Swiss calendar day.
+        today = ts.astimezone(_FORECAST_TIME_ZONE).date()
+        for forecast in self.daily:
+            forecast_time = datetime.fromisoformat(forecast["datetime"])
+            if forecast_time.astimezone(_FORECAST_TIME_ZONE).date() >= today:
+                yield forecast
 
     def _iter_forecasts(
         self, forecasts: Iterable[ForecastSrf], ts: datetime
